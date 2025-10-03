@@ -188,7 +188,7 @@ export const useReadyToRunWorkflowsV2Store = defineStore(
 		) => {
 			return (
 				isFeatureEnabled.value &&
-				userCanClaimOpenAiCredits.value &&
+				(userCanClaimOpenAiCredits.value || claimingCredits.value) &&
 				!readOnlyEnv &&
 				canCreate &&
 				hasWorkflows
