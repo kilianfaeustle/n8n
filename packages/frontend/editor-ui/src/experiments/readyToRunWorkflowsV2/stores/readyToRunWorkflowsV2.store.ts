@@ -92,10 +92,6 @@ export const useReadyToRunWorkflowsV2Store = defineStore(
 			try {
 				const credential = await credentialsStore.claimFreeAiCredits(projectId);
 
-				if (usersStore?.currentUser?.settings) {
-					usersStore.currentUser.settings.userClaimedAiCredits = true;
-				}
-
 				claimedCredentialIdRef.value = credential.id;
 
 				telemetry.track('User claimed OpenAI credits');
@@ -165,6 +161,10 @@ export const useReadyToRunWorkflowsV2Store = defineStore(
 		) => {
 			await claimFreeAiCredits(projectId);
 			await createAndOpenAiWorkflow(source, parentFolderId);
+
+			if (usersStore?.currentUser?.settings) {
+				usersStore.currentUser.settings.userClaimedAiCredits = true;
+			}
 		};
 
 		const getCardVisibility = (
